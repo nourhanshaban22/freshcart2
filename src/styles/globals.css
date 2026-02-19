@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@source "./src/*/.{js,ts,jsx,tsx}";
+@theme {
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #14532d;
+  --color-primary-900: #134e28;
+  --color-primary-950: #052f21;
+
+  --font-poppins: "poppins", sans-serif;
+
+  --animate-slide-in: slide-in 0.3s ease-out;
+}
+
+/* theme */
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-gray-700 font-sans;
+  }
+
+  span,
+  a {
+    @apply inline-block;
+  }
+
+  button,
+  a {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg bg-gray-200 text-gray-900 font-semibold hover:bg-gray-300 transition-colors duration-200;
+  }
+
+  .form-control {
+    @apply px-3 py-2 rounded-md border border-gray-400/40 focus:outline-none focus:border-primary-600;
+  }
+}
+
+@utility container{
+  @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl;
+}
+
+.swiper-button-prev,.swiper-button-next  {
+  @apply size-8! rounded-full bg-white! hover:bg-primary-400/70! transition-colors duration-300
+}
+
+.swiper-navigation-icon{
+   @apply text-sm text-primary-700 font-bold
+}
+:is(.swiper-button-prev, .swiper-button-next) svg{
+   @apply h-4! w-4!
+}
+.swiper-pagination-bullet{
+  @apply bg-gray-100! size-2!
+}
+.swiper-pagination-bullet-active{
+  @apply bg-white! w-8!  rounded-lg!
+}
